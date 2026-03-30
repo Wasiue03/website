@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Data Services | Freelance Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --ink2: #3a3a3a;
+    --ink3: #6b6b6b;
+    --paper: #faf9f6;
+    --accent: #1a4fff;
+    --accent2: #e8f0ff;
+    --accent3: #0d2ea0;
+    --warm: #ff6b35;
+    --border: rgba(0,0,0,0.1);
+    --card: #ffffff;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5vw;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1.3rem; color: var(--ink);
+    text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink2); font-size: 0.9rem;
+    font-weight: 400; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: #fff !important;
+    padding: 0.5rem 1.2rem; border-radius: 50px;
+    font-weight: 500 !important; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5vw 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(26,79,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,107,53,0.07) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--ink) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent2); color: var(--accent3);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--ink2); max-width: 560px;
+    line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: all 0.2s; box-shadow: 0 4px 24px rgba(26,79,255,0.25);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent3); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,79,255,0.35); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 0.9rem 2rem; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    border: 1.5px solid var(--border); transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    padding: 1.5rem 5vw;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 3rem; flex-wrap: wrap;
+    background: var(--card);
+  }
+  .trust-label { font-size: 0.8rem; color: var(--ink3); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .trust-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: var(--serif); font-size: 1.8rem; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+  .stat-desc { font-size: 0.75rem; color: var(--ink3); margin-top: 2px; }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 5vw; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--ink); margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1.05rem; color: var(--ink2); max-width: 520px; line-height: 1.7; font-weight: 300; }
+
+  /* SERVICES */
+  #services { background: var(--card); }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--accent2); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+  }
+  .service-title {
+    font-family: var(--serif); font-size: 1.3rem;
+    color: var(--ink); margin-bottom: 0.6rem; letter-spacing: -0.01em;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--ink2); line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: #fff; border: 1px solid var(--border);
+    color: var(--ink2); font-size: 0.72rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 50px; letter-spacing: 0.01em;
+  }
+  .service-price {
+    margin-top: 1.2rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .price-label { font-size: 0.75rem; color: var(--ink3); }
+  .price-num { font-family: var(--serif); font-size: 1.4rem; color: var(--accent); }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  @media (max-width: 768px) { #about { grid-template-columns: 1fr; gap: 3rem; } }
+  .about-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+  .avatar-ring {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), #e0e8ff);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 5rem; color: var(--accent);
+    position: relative;
+    box-shadow: 0 0 0 12px rgba(26,79,255,0.06), 0 0 0 24px rgba(26,79,255,0.03);
+  }
+  .about-badge {
+    position: absolute; bottom: 16px; right: -16px;
+    background: var(--warm); color: #fff;
+    border-radius: 12px; padding: 0.6rem 1rem;
+    font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(255,107,53,0.35);
+  }
+  .skills-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .skill-row { display: flex; align-items: center; gap: 12px; }
+  .skill-name { font-size: 0.85rem; font-weight: 500; min-width: 120px; color: var(--ink2); }
+  .skill-bar { flex: 1; height: 4px; background: var(--border); border-radius: 99px; }
+  .skill-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 1s ease; }
+
+  /* HOW IT WORKS */
+  #process { background: var(--ink); color: #fff; }
+  #process h2 { color: #fff; }
+  #process .section-tag { color: rgba(255,255,255,0.5); }
+  #process .section-sub { color: rgba(255,255,255,0.6); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+  .step { position: relative; }
+  .step-num {
+    font-family: var(--serif); font-size: 3.5rem; color: rgba(255,255,255,0.06);
+    line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em;
+  }
+  .step-title { font-family: var(--serif); font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; font-weight: 300; }
+
+  /* PRICING / ORDER */
+  #order { background: var(--card); }
+  .order-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; margin-top: 3.5rem; }
+  @media (max-width: 900px) { .order-grid { grid-template-columns: 1fr; } }
+  .order-form {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+  }
+  .form-title { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--ink); }
+  .form-group { margin-bottom: 1.2rem; }
+  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink2); margin-bottom: 0.4rem; letter-spacing: 0.03em; }
+  input, select, textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: #fff; color: var(--ink); font-family: var(--sans);
+    font-size: 0.9rem; transition: border-color 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,79,255,0.1); }
+  textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 1rem;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 10px;
+    font-family: var(--sans); font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--accent3); transform: translateY(-1px); }
+  .order-info { }
+  .info-card {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .info-card-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .info-card-desc { font-size: 0.85rem; color: var(--ink2); line-height: 1.6; font-weight: 300; }
+  .guarantee {
+    background: #f0fff4; border: 1px solid #c3e6cb;
+    border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .guarantee-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .guarantee-text h4 { font-weight: 600; font-size: 0.9rem; color: #1a5c2e; margin-bottom: 0.25rem; }
+  .guarantee-text p { font-size: 0.82rem; color: #2d7a45; line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { padding: 5rem 5vw; text-align: center; }
+  .contact-box {
+    background: var(--ink); color: #fff;
+    border-radius: 24px; padding: 4rem 3rem;
+    max-width: 700px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: ''; position: absolute;
+    top: -50%; right: -20%; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,79,255,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .contact-box h2 { color: #fff; position: relative; z-index: 1; }
+  .contact-box p { color: rgba(255,255,255,0.65); margin: 1rem 0 2rem; position: relative; z-index: 1; font-weight: 300; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.5rem; border-radius: 50px;
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .contact-link-primary { background: var(--accent); color: #fff; }
+  .contact-link-primary:hover { background: #4363f0; transform: translateY(-2px); }
+  .contact-link-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  .contact-link-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem; color: var(--ink3);
+  }
+
+  /* FADE IN */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    nav .nav-links { display: none; }
+    .trust-stats { gap: 1.5rem; }
+    section { padding: 4rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DAIE Labs</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#order" class="nav-cta">Hire Me →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for freelance work</div>
+    <h1>Data &amp; AI solutions<br>that <em>actually work</em></h1>
+    <p class="hero-sub">
+      I help businesses unlock the value in their data — from custom AI tools and automation
+      to data analysis and machine learning solutions. Fast turnaround, clear communication,
+      real results.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Start a project →</a>
+      <a href="#services" class="btn-secondary">See my services</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label">By the numbers</span>
+  <div class="trust-stats">
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-desc">Projects delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">48h</div>
+      <div class="stat-desc">Avg response time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-desc">Client satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5★</div>
+      <div class="stat-desc">Average rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div class="section-tag">What I offer</div>
+    <h2>Services built around your goals</h2>
+    <p class="section-sub">From quick data audits to full AI integrations — I tailor every solution to fit your budget and timeline.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card fade-up">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">AI Chatbots & Assistants</div>
+      <p class="service-desc">Custom AI chatbots trained on your business data. Automate customer support, lead capture, or internal workflows using the latest language models.</p>
+      <div class="service-tags">
+        <span class="tag">ChatGPT API</span><span class="tag">Claude API</span>
+        <span class="tag">RAG</span><span class="tag">Fine-tuning</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Data Analysis & Insights</div>
+      <p class="service-desc">Turn raw spreadsheets and databases into clear, actionable insights. Charts, dashboards, statistical analysis — delivered in a format you can use.</p>
+      <div class="service-tags">
+        <span class="tag">Python</span><span class="tag">Pandas</span>
+        <span class="tag">Excel</span><span class="tag">Power BI</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Workflow Automation</div>
+      <p class="service-desc">Stop wasting hours on repetitive tasks. I build automated pipelines that scrape, process, and deliver data exactly where you need it.</p>
+      <div class="service-tags">
+        <span class="tag">Python</span><span class="tag">n8n</span>
+        <span class="tag">Zapier</span><span class="tag">Web Scraping</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">🧠</div>
+      <div class="service-title">Machine Learning Models</div>
+      <p class="service-desc">Predictive models, classifiers, and recommendation engines built to solve your specific business problem — not a generic template.</p>
+      <div class="service-tags">
+        <span class="tag">Scikit-learn</span><span class="tag">TensorFlow</span>
+        <span class="tag">PyTorch</span><span class="tag">NLP</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Data Engineering</div>
+      <p class="service-desc">Build custom data pipelines for data ingestion, transformation, and loading — optimized for performance and scalability.</p>
+      <div class="service-tags">
+        <span class="tag">Snowflake</span><span class="tag">Databricks</span>
+        <span class="tag">Spark</span><span class="tag">Pipelines</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+    <div class="service-card fade-up">
+      <div class="service-icon">🔍</div>
+      <div class="service-title">AI Consulting & Strategy</div>
+      <p class="service-desc">Not sure where to start? I'll audit your current setup, identify the best AI opportunities, and give you a clear roadmap — no jargon.</p>
+      <div class="service-tags">
+        <span class="tag">Audit</span><span class="tag">Strategy</span>
+        <span class="tag">Roadmap</span><span class="tag">Training</span>
+      </div>
+      <div class="service-price">
+          <span class="price-label">Not sure yet?</span>
+  <span class="price-num">Free consultation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--paper); padding: 6rem 5vw;">
+  <div class="about-visual fade-up">
+    <div class="avatar-ring">
+      <!-- Replace the emoji below with your photo using: <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"> -->
+      👤
+      <div class="about-badge">🚀 Lets work together</div>
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="section-tag">About me</div>
+    <h2>Your dedicated AI &amp; data partner</h2>
+    <p class="section-sub" style="margin-bottom: 1.5rem;">
+      We are team of small technical sound young professionals from solopreneurs to growing companies — make smarter decisions using technology.
+      <br><br>
+      Whether you need a quick data analysis or a full custom AI integration, I bring the same level of care, precision, and communication to every project.
+    </p>
+    <div class="skills-list">
+      <div class="skill-row">
+        <span class="skill-name">Python / ML</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">AI / LLM APIs</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Data Analysis</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Automation</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="fade-up">
+    <div class="section-tag">How it works</div>
+    <h2>Simple, transparent process</h2>
+    <p class="section-sub">No surprises. No jargon. Just clear steps from idea to delivery.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <div class="step-title">Tell me what you need</div>
+      <p class="step-desc">Fill out the order form below with your project details. I'll review within 24 hours.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <div class="step-title">We align on scope</div>
+      <p class="step-desc">A quick call or chat to confirm requirements, timeline, and pricing. No surprises.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <div class="step-title">I build & deliver</div>
+      <p class="step-desc">Regular updates as I work. You get the final deliverable with documentation and support.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">04</div>
+      <div class="step-title">Revisions & done</div>
+      <p class="step-desc">Every project includes revision rounds until you're satisfied. I don't disappear after delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="fade-up">
+    <div class="section-tag">Get started</div>
+    <h2>Order a service</h2>
+    <p class="section-sub">Tell me about your project and I'll get back to you within 24 hours with a custom quote.</p>
+  </div>
+  <div class="order-grid">
+    <div class="order-form fade-up">
+      <div class="form-title">Project request form</div>
+      <!-- IMPORTANT: Replace the action URL below with your own Formspree, Tally, or similar free form service URL -->
+      <!-- Free options: formspree.io | tally.so | netlify forms -->
+      <form action="YOUR_FORM_ENDPOINT_HERE" method="POST">
+        <div class="form-group">
+          <label for="name">DAIE Labs *</label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Service needed *</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service…</option>
+            <option>AI Chatbot / Assistant</option>
+            <option>Data Analysis & Insights</option>
+            <option>Workflow Automation</option>
+            <option>Machine Learning Model</option>
+            <option>AI Content Pipeline</option>
+            <option>AI Consulting / Strategy</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Approximate budget</label>
+          <select id="budget" name="budget">
+            <option value="">Select range…</option>
+            <option>Under $50</option>
+            <option>$50 – $150</option>
+            <option>$150 – $500</option>
+            <option>$500+</option>
+            <option>Let's discuss</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Project description *</label>
+          <textarea id="message" name="message" placeholder="Tell me what you're trying to achieve, what data or tools you already have, and any deadlines..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send project request →</button>
+      </form>
+    </div>
+    <div class="order-info fade-up">
+      <div class="info-card">
+        <div class="info-card-title">📧 Prefer email?</div>
+        <div class="info-card-desc">Reach me directly at <strong>a33980865@gmail.com</strong> — I reply within 24 hours, usually much faster.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">💬 Quick chat first?</div>
+        <div class="info-card-desc">Find me on <strong>LinkedIn</strong>, <strong>Fiverr</strong>, or <strong>Upwork</strong> if you'd prefer to message me there. Links are in the footer.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">⏱ Turnaround times</div>
+        <div class="info-card-desc">Most projects completed in 3–7 days. Rush delivery available. I'll always give you a realistic estimate upfront.</div>
+      </div>
+      <div class="guarantee">
+        <div class="guarantee-icon">✅</div>
+        <div class="guarantee-text">
+          <h4>Satisfaction guarantee</h4>
+          <p>If you're not happy with the final delivery, I'll revise it until you are — no extra charge. Your success is my success.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BANNER -->
+<section id="contact" style="padding: 3rem 5vw 6rem;">
+  <div class="contact-box fade-up">
+    <div class="section-tag" style="color: rgba(255,255,255,0.4);">Let's connect</div>
+    <h2>Have a quick question?</h2>
+    <p>Don't hesitate to reach out — even if you're not sure what you need yet, I'm happy to help you figure it out.</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com" class="contact-link contact-link-primary">✉ Email me</a>
+      <a href="https://www.linkedin.com/company/awtech-labs" class="contact-link contact-link-ghost" target="_blank">LinkedIn</a>
+      <a href="https://fiverr.com/abdul_wasiue" class="contact-link contact-link-ghost" target="_blank">Fiverr</a>
+      <a href="https://www.upwork.com/freelancers/~01453b51f7ddf914f0?mp_source=share" class="contact-link contact-link-ghost" target="_blank">Upwork</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 DAIE Labs · AI & Data Consulting</span>
+  <span>Built with zero budget, unlimited ambition.</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
